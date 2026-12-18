@@ -70,6 +70,9 @@ def card(x, n):
 <span class=l1><span class=nm>{E(x["n"])}</span><span class=pr>{ft(pf(x))} Ft<small>/fő</small></span></span>
 <span class=l2>{E(x["pl"])}</span>
 <span class=l3>{E(x["auto"])} autóval · {E(wl)}</span>
+<span class=l4>{E(x["agy"])}</span>
+<span class=pc><span class=pp><b>Jó</b>{E(x["jo"])}</span><span class=cc><b>Figyelj</b>{E(x["rossz"])}</span></span>
+<span class=more>Részletek és foglalás ›</span>
 </button>
 <template>{sheet(x)}</template>
 </article>'''

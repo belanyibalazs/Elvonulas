@@ -30,7 +30,11 @@ h1{font:700 40px/1.05 var(--fd);letter-spacing:-.03em;margin:0}
 .info{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 2px 0;cursor:pointer}
 .l1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .nm{font-weight:600;font-size:18px;letter-spacing:-.02em}.pr{font-weight:600;font-size:17px;white-space:nowrap}.pr small{font-weight:400;color:var(--mute2);font-size:14px}
-.l2,.l3{display:block;color:var(--mute2);font-size:15px;line-height:1.4}.l3{color:var(--mute)}
+.l2,.l3,.l4{display:block;color:var(--mute2);font-size:15px;line-height:1.4}.l3,.l4{color:var(--mute)}
+.pc{display:grid;gap:8px;margin-top:12px}
+.pp,.cc{display:block;font-size:15px;line-height:1.42;color:#3a3a3c;padding-left:12px;border-left:3px solid var(--acc)}.cc{border-color:var(--warn)}
+.pp b,.cc b{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin-bottom:1px}.cc b{color:var(--warn)}
+.more{display:block;margin-top:12px;font-size:15px;font-weight:600;color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:8px 0 40px;color:var(--mute2);font-size:15px}
 footer details{border-bottom:1px solid var(--line)}footer summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;color:var(--ink);display:flex;justify-content:space-between}
 footer summary::-webkit-details-marker{display:none}footer summary:after{content:"+";color:var(--mute)}footer details[open] summary:after{content:"–"}
