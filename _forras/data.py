@@ -78,11 +78,6 @@ H = [
       agy='8 szimpla + 1 franciaágy', wl=['Dézsa', 'Pezsgőfürdő', 'Infraszauna'], kor='Falu közepén, nagy zárt udvar', ert='4,67 / 5 · 3 vélemény',
       lem='Ingyenes ápr. 1-ig', jo='Kifejezetten baráti társaságnak ajánlják.',
       rossz='Régies berendezés, kevés vélemény, nem erdő.', kerd='Van-e dézsafűtési felár?'),
- dict(k='diana', g='komp', n='Wellness Villa Diana', pl='Boldogkőváralja, Zemplén', pa=None, pb=232490, extra=0, et='',
-      site='Airbnb', url=ab('45529142'), auto='2 óra 4 perc', km='225 km', tag='Az egyetlen fűtött medencés',
-      agy='4 franciaágy + kihúzható kanapék', wl=['Jakuzzi', 'Szauna', 'Fűtött medence'], kor='Falu a vár alatt, az egész épület a tiétek', ert='4,98 / 5 · 54 vélemény',
-      lem='Ingyenes márc. 31-ig', jo='Fedett, fűtött medence, jakuzzi és szauna együtt.',
-      rossz='Csak 4 rendes ágy, az ötödik ember kanapén alszik.', kerd='Május elején már fűtik a medencét?'),
  dict(k='litka', g='komp', n='Harmónia Vendégház', pl='Litka, Cserehát', pa=287439, pb=None, extra=0, et='',
       site='Airbnb', url=ab('1086108347018830005', DA), auto='2 óra 7 perc', km='228 km', tag='A legjobb jakuzzi',
       agy='5 szimpla + 3 franciaágy, 4 szoba, 4 fürdő', wl=['6 fős jakuzzi', 'Szauna'], kor='Kis falu, majdnem 1 hektáros telek', ert='5,0 / 5 · 3 vélemény',
@@ -105,6 +100,7 @@ H = [
       rossz='Nincs dézsa, nincs CO-érzékelő a kandallóhoz.', kerd='Lehet a közelben mobil dézsát bérelni?'),
 ]
 KIESETT = [
+ ('Wellness Villa Diana, Boldogkőváralja', 'csak 4 rendes ágy, az ötödik kanapén aludna (5 külön ágy kell)', ab('45529142')),
  ('Tanya Üdülőház, Garáb', '335 100 Ft – a 60 ezres fejenkénti határ fölött', 'https://szallas.hu/tanya-udulohaz-garab?checkin=2027-04-30&checkout=2027-05-03&adults=5'),
  ('Gerendaporta, Nagylóc', 'kb. 405–435 ezer Ft – túl drága', 'https://gerendaporta.hu/arak-es-foglalas/'),
  ('Panoráma Vendégház, Jásd', '381 130 Ft – túl drága', bk('hu/panorama-vendeghaz-jasd', DA)),

@@ -94,7 +94,7 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <nav><div class=wrap><b>Elvonulás 2027</b><a href="elvonulas-2027.pdf">PDF</a></div></nav>
 <main class=wrap>
 <header><p class=kick>Ápr. 30. – máj. 4. · 5 fő</p><h1>Szállások</h1>
-<p class=sub>{ndez} hely saját dézsával vagy jakuzzival, max. 60 000 Ft/fő. Frissítve: {E(DATUM)}</p></header>
+<p class=sub>{ndez} szállás saját dézsával vagy jakuzzival – mindegyikben legalább 5 külön ágy, max. 60 000 Ft/fő. Frissítve: {E(DATUM)}</p></header>
 <div class=chips>{chip_html}</div>
 <div class=grid id=grid>{"".join(card(x, i) for i, x in enumerate(order))}</div>
 </main>
