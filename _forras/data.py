@@ -88,6 +88,11 @@ H = [
       agy='4 szimpla + 1 emeletes + 1 franciaágy, 2 szoba', wl=['Pezsgőfürdő?'], kor='Fás telek a falu szélén', ert='9,4 / 10 · 6 vélemény',
       lem='Ingyenes ápr. 23-ig', jo='Közel van, erdős környék, önálló ház.',
       rossz='A jakuzzi nem biztos, 2 szobában 5 ember, a keret felső széle.', kerd='Saját és használható a jakuzzi?'),
+ dict(k='gh', g='extra', n='A Golden Hill alatt', pl='Selmecbánya mellett · Szlovákia', pa=174709, pb=165919, extra=0, et='',
+      site='Airbnb', url=ab('996239297310808822'), auto='2 óra 7 perc', km='138 km', tag='Dézsa nélkül, de saját szaunával',
+      agy='2 franciaágy + 2 szimpla (+ matrac, kihúzható kanapé), 3 hálószoba', wl=['Szauna'], kor='Kis hétvégiházas falu, Selmecbányától 4 km',
+      ert='4,96 / 5 · 28 vélemény', lem='Ingyenes ápr. 30-ig', jo='Fatüzelésű finn szauna, kandalló, tűzrakós terasz, nagy étkezőasztal. A házigazdát mindenki dicséri.',
+      rossz='Nincs dézsa. Csak 4 rendes ágy, az ötödik ember matracon vagy kanapén alszik. Kinti biztonsági kamera, a kútvizet forralni kell.', kerd='Lehet a közelben mobil dézsát bérelni?'),
  dict(k='ruzina', g='extra', n='Ház a Ružiná-tónál', pl='Ružiná · Szlovákia', pa=55284, pb=55284, extra=0, et='',
       site='Airbnb', url=ab('936712607711495668'), auto='1 óra 56 perc', km='141 km', tag='Dézsa nélkül, a legolcsóbb',
       agy='7 ágy, 2 hálószoba', wl=[], kor='Erdőben, pár lépésre a tótól', ert='4,91 / 5 · 22 vélemény',
@@ -126,4 +131,5 @@ MAPS = {
  'vad': ('Vámosmikola', False), 'litka': ('Litka', False),
  'slow': ('Slowlife Mátra, Mátraszentistván', True), 'ruzina': ('Ružiná, Szlovákia', False),
  'hrin': ('Hriňová, Szlovákia', False),
+ 'gh': ('Banská Štiavnica, Szlovákia', False),
 }
