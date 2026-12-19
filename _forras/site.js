@@ -42,10 +42,9 @@ async function load(){try{const res=await fetch(SHEET+'&_='+Date.now());if(!res.
  local=local.filter(l=>!ev.some(o=>o.n===l.n&&o.k===l.k&&o.t>=l.t));ls.set('elv_local',local)}catch(e){}render()}
 function state(){const s=JSON.parse(JSON.stringify(remote));local.forEach(o=>{(s[o.k]??={})[o.n]=o.v});return s}
 function names(){const set=new Set();Object.values(state()).forEach(m=>Object.keys(m).forEach(n=>set.add(n)));return[...set]}
-function render(){const s=state();$$('.vote').forEach(v=>{const k=v.dataset.k,m=s[k]||{},likers=Object.keys(m).filter(n=>m[n]);
- const b=v.querySelector('.like'),on=!!(me&&m[me]);b.setAttribute('aria-pressed',on);b.querySelector('.h').textContent=on?'♥':'♡';
- v.querySelector('.who').innerHTML=likers.length?'Tetszik: '+likers.map(n=>'<b>'+n.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</b>').join(', '):'';
- const card=v.closest('.card');card.dataset.v=-likers.length;const h=card.querySelector('.hearts');h.hidden=!likers.length;h.textContent='♥ '+likers.length})}
+function render(){const s=state();$$('#grid .card').forEach(card=>{const k=card.id,m=s[k]||{},likers=Object.keys(m).filter(n=>m[n]);
+ const b=card.querySelector('.like'),on=!!(me&&m[me]);b.setAttribute('aria-pressed',on);
+ card.querySelector('.who').textContent=likers.length?'♥ '+likers.join(', '):'';card.dataset.v=-likers.length})}
 async function send(k,v){const o={n:me,k,v,t:Date.now()};local.push(o);ls.set('elv_local',local);render();
  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:JSON.stringify(o)})})}catch(e){}}
 const wd=$('#wd'),wdi=$('#wdi');let pending=null;
@@ -54,7 +53,7 @@ function ask(then){pending=then;wdi.value=me;$('#wdn').innerHTML=names().map(n=>
 $('#wdc').onclick=()=>{wd.hidden=true;pending=null};
 $('#wdo').onclick=()=>{const n=wdi.value.trim();if(!n)return wdi.focus();me=n.charAt(0).toUpperCase()+n.slice(1);ls.set('elv_me',me);wd.hidden=true;meLine();const p=pending;pending=null;p&&p()};
 wdi.addEventListener('keydown',e=>{if(e.key==='Enter')$('#wdo').click()});
-$$('.vote .like').forEach(b=>b.onclick=()=>{const k=b.closest('.vote').dataset.k;const go=()=>{const m=state()[k]||{};send(k,m[me]?0:1)};me?go():ask(go)});
+$$('#grid .like').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest('.card').id;const go=()=>{const m=state()[k]||{};send(k,m[me]?0:1)};me?go():ask(go)});
 function meLine(){let el=$('#meline');if(!el){el=document.createElement('p');el.id='meline';el.className='me';$('header').appendChild(el)}
  el.innerHTML=me?'Szavazol mint <b>'+me.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</b> · <a id=chg>nem te vagy?</a>':'Jelöld szívvel, ami tetszik – a többiek is látják.';
  const c=$('#chg');if(c)c.onclick=()=>ask(render)}

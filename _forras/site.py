@@ -68,21 +68,24 @@ def sheet(x):
 </div>
 <div class=sh-cta><a class=cta href="{E(x["url"])}" target=_blank rel=noopener>Megnézem: {E(x["site"])} ↗</a></div>'''
 
+HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class=hp d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.8C19.5 15.9 12 20.5 12 20.5Z"/></svg>'
 def card(x, n):
     b = BADGE.get(x['g'])
     badge = f'<span class="badge {x["g"]}">{b}</span>' if b else ''
-    wl = ' · '.join(x['wl']) or 'nincs dézsa'
+    wl = ', '.join(x['wl']) or 'nincs dézsa'
+    q, exact = MAPS.get(x['k'], (x['pl'], False))
+    mu = 'https://www.google.com/maps/search/?api=1&query=' + quote(q)
     return f'''<article class=card id="{x["k"]}" data-g="{x["g"]}" data-p="{pf(x)}" data-t="{mins(x["auto"])}" data-n="{n}" data-v="0">
-<div class=ph>{gallery(x, "")}{badge}<span class=hearts hidden></span></div>
+<div class=ph>{gallery(x, "")}{badge}
+<button class=like aria-pressed=false aria-label="Tetszik">{HEART}</button>
+<a class=pin href="{mu}" target=_blank rel=noopener aria-label="Térkép{"" if exact else " (környék)"}">{PIN}</a></div>
 <button class=info>
-<span class=l1><span class=nm>{E(x["n"])}</span><span class=pr>{ft(pf(x))} Ft<small>/fő</small></span></span>
-<span class=l2>{E(x["pl"])}</span>
-<span class=l3>{E(x["auto"])} autóval · {E(wl)}</span>
-<span class=l4>{E(x["agy"])}</span>
-<span class=pc><span class=pp><b>Jó</b>{E(x["jo"])}</span><span class=cc><b>Figyelj</b>{E(x["rossz"])}</span></span>
-<span class=more>Részletek és foglalás ›</span>
+<span class=l1><span class=nm>{E(x["n"])}</span><span class=pr>{ft(pf(x))} Ft</span></span>
+<span class=l2><span>{E(x["pl"])}</span><span class=pf>/fő</span></span>
+<span class=l3>{E(x["auto"])} · {E(wl)}</span>
+<span class=pros><span class=p>{E(x["jo"])}</span><span class=m>{E(x["rossz"])}</span></span>
+<span class=who></span>
 </button>
-<div class=vote data-k="{x["k"]}"><button class=like aria-pressed=false><span class=h>♡</span> Tetszik</button><span class=who></span>{maplink(x)}</div>
 <template>{sheet(x)}</template>
 </article>'''
 
@@ -106,7 +109,7 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <nav><div class=wrap><b>Elvonulás 2027</b><a href="elvonulas-2027.pdf">PDF</a></div></nav>
 <main class=wrap>
 <header><p class=kick>Ápr. 30. – máj. 4. · 5 fő</p><h1>Szállások</h1>
-<p class=sub>{ndez} szállás saját dézsával vagy jakuzzival – mindegyikben legalább 5 külön ágy, max. 60 000 Ft/fő. Frissítve: {E(DATUM)}</p></header>
+<p class=sub>{ndez} szállás saját dézsával vagy jakuzzival, 5 külön ággyal, max. 60 000 Ft/fő.</p><p class=upd>Frissítve: {E(DATUM)}</p></header>
 <div class=chips>{chip_html}</div>
 <div class=grid id=grid>{"".join(card(x, i) for i, x in enumerate(order))}</div>
 </main>
