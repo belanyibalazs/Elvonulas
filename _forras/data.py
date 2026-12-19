@@ -2,7 +2,7 @@
 # Frissítéskor csak ezt a fájlt kell átírni: DATUM, H (házak), KIESETT.
 import html
 E = html.escape
-DATUM = '2026. december 18.'          # az árak dátuma (lábléc + borító)
+DATUM = '2026. december 19.'
 A = 'https://www.airbnb.hu/rooms/%s?check_in=%s&check_out=%s&adults=5'
 DA = ('2027-04-30', '2027-05-03'); DB = ('2027-05-01', '2027-05-04')
 def ab(i, d=DB): return A % (i, *d)
