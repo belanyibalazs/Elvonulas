@@ -38,6 +38,14 @@ def gallery(x, cls):
     sl = ''.join(f'<button class=sl data-i={i} aria-label="Kép {i+1}"><img {"loading=lazy " if i else ""}src="{E(u)}" alt="" onerror="this.onerror=null;this.src=\'{fb}\'"></button>' for i, u in enumerate(src))
     return f'<div class="gal {cls}" data-photos=\'{E(json.dumps(src))}\'><div class=track>{sl}</div><span class=cnt>1 / {len(src)}</span></div>'
 
+from urllib.parse import quote
+PIN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 6.1 12.3 6.4 12.6a.8.8 0 0 0 1.2 0C12.9 21.3 19 14.2 19 9a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>'
+def maplink(x, cls='map'):
+    q, exact = MAPS.get(x['k'], (x['pl'], False))
+    u = 'https://www.google.com/maps/search/?api=1&query=' + quote(q)
+    t = 'Térkép' if exact else 'Térkép (környék)'
+    return f'<a class={cls} href="{u}" target=_blank rel=noopener aria-label="{t}: {E(x["n"])}">{PIN}<span>{t}</span></a>'
+
 BADGE = {'top': 'Ajánlott', 'extra': 'Dézsa nélkül'}
 
 def sheet(x):
@@ -50,7 +58,7 @@ def sheet(x):
 <div class=sh-body>
 <p class=kick>{E(x["tag"])}</p>
 <h2>{E(x["n"])}</h2>
-<p class=sh-loc>{E(x["pl"])}</p>
+<p class=sh-loc>{E(x["pl"])}</p><p class=sh-map>{maplink(x, "map big")}</p>
 <div class=big3><div><b>{ft(pf(x))} Ft</b><span>fejenként</span></div><div><b>{E(short(x["auto"]))}</b><span>autóval</span></div><div><b>{w0}</b><span>wellness</span></div></div>
 <h4>Ár az egész házra · 3 éj · 5 fő</h4>{prices(x)}{ex}
 <h4>Röviden</h4><dl>{dl}</dl>
@@ -74,7 +82,7 @@ def card(x, n):
 <span class=pc><span class=pp><b>Jó</b>{E(x["jo"])}</span><span class=cc><b>Figyelj</b>{E(x["rossz"])}</span></span>
 <span class=more>Részletek és foglalás ›</span>
 </button>
-<div class=vote data-k="{x["k"]}"><button class=like aria-pressed=false><span class=h>♡</span> Tetszik</button><span class=who></span></div>
+<div class=vote data-k="{x["k"]}"><button class=like aria-pressed=false><span class=h>♡</span> Tetszik</button><span class=who></span>{maplink(x)}</div>
 <template>{sheet(x)}</template>
 </article>'''
 

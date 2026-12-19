@@ -114,3 +114,16 @@ GROUPS = [('top', 'A három legjobb'), ('jo', 'Jó lehetőségek'), ('komp', 'Ko
 # Nagy felbontású képek a weboldalhoz (hotlink a foglalóoldalakról): kulcs -> URL-lista (első = borítókép)
 import json as _json, os as _os
 FOTOK = _json.load(open(_os.path.join(_os.path.dirname(__file__) or '.', 'fotok.json')))
+
+# Google Térkép keresés házanként (Airbnb-nél a pontos cím csak foglalás után látszik → falu/környék)
+MAPS = {
+ 'aframe': ('Ostrá Lúka, Szlovákia', False), 'kosk': ('Kokava nad Rimavicou, Szlovákia', False),
+ 'evi': ('47.7951417,18.8948972', True), 'cald': ('47.715948,18.895342', True),
+ 'blanka': ('Blanka Vendégház, Erdőbénye', True), 'chal': ('48.438658,18.910465', True),
+ 'klokoc': ('Klokoč, Detva, Szlovákia', False), 'vadhaz': ('48.027565,19.951526', True),
+ 'maja': ('Maja Vendégház, Nagyvisnyó', True), 'mate': ('Mátra Túraközpont, Parádsasvár', True),
+ 'obid': ('Obid, Szlovákia', False), 'johanka': ('Počúvadlo, Szlovákia', False),
+ 'vad': ('Vámosmikola', False), 'litka': ('Litka', False),
+ 'slow': ('Slowlife Mátra, Mátraszentistván', True), 'ruzina': ('Ružiná, Szlovákia', False),
+ 'hrin': ('Hriňová, Szlovákia', False),
+}
