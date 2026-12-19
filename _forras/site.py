@@ -109,8 +109,8 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <meta property=og:title content="Srácos elvonulás 2027"><meta property=og:description content="{len(H)} szállás képekkel, árakkal, autós idővel.">
 <style>{CSS}</style></head><body>
 <header class=hero>
-<div class=hero-top><span class=logo>Elvonulás <b>2027</b></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF ↓</a></div>
-<div class=hero-txt><span class=hero-kick>Ápr. 30. – máj. 4.</span><h1>Szállások</h1><p class=hero-sub>{ndez} ház, mindegyikben dézsa vagy jakuzzi. Koppints egy házra a részletekért.</p></div>
+<div class=hero-top><span class=logo></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF ↓</a></div>
+<div class=hero-txt><span class=hero-kick>Ápr. 30. – máj. 4.</span><h1>Elvonulás 2027</h1><p class=hero-sub>{ndez} ház, mindegyikben dézsa vagy jakuzzi. Koppints egy házra a részletekért.</p></div>
 </header>
 <main class=wrap>
 <section class=facts>
