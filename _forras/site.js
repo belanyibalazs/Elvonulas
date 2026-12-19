@@ -54,7 +54,7 @@ $('#wdc').onclick=()=>{wd.hidden=true;pending=null};
 $('#wdo').onclick=()=>{const n=wdi.value.trim();if(!n)return wdi.focus();me=n.charAt(0).toUpperCase()+n.slice(1);ls.set('elv_me',me);wd.hidden=true;meLine();const p=pending;pending=null;p&&p()};
 wdi.addEventListener('keydown',e=>{if(e.key==='Enter')$('#wdo').click()});
 $$('#grid .like').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest('.card').id;const go=()=>{const m=state()[k]||{};send(k,m[me]?0:1)};me?go():ask(go)});
-function meLine(){let el=$('#meline');if(!el){el=document.createElement('p');el.id='meline';el.className='me';$('header').appendChild(el)}
+function meLine(){let el=$('#meline');if(!el){el=document.createElement('p');el.id='meline';el.className='me';$('#status').appendChild(el)}
  el.innerHTML=me?'Szavazol mint <b>'+me.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</b> · <a id=chg>nem te vagy?</a>':'Jelöld szívvel, ami tetszik – a többiek is látják.';
  const c=$('#chg');if(c)c.onclick=()=>ask(render)}
 meLine();render();load();setInterval(load,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)load()});

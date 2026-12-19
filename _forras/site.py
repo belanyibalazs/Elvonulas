@@ -97,6 +97,7 @@ sorts = [('n', 'Ajánlás'), ('v', 'Legtöbb szív'), ('p', 'Legolcsóbb'), ('t'
 chip_html = ''.join(f'<button data-f="{k}"{" class=on" if k == "all" else ""}>{t}</button>' for k, t in chips) + '<span class=sep></span>' + \
             ''.join(f'<button data-s="{k}"{" class=on" if k == "n" else ""}>{t}</button>' for k, t in sorts)
 kies = ''.join(f'<li><a href="{E(u)}" target=_blank rel=noopener>{E(n)}</a> – {E(w)}</li>' for n, w, u in KIESETT)
+HERO = (FOTOK.get('aframe') or ['img/aframe0.jpg'])[0].replace('im_w=1200','im_w=1600')
 ndez = sum(1 for x in H if x['g'] != 'extra')
 html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <title>Srácos elvonulás 2027</title>
@@ -106,10 +107,17 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <meta name=theme-color content="#ffffff"><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Elvonulás">
 <meta property=og:title content="Srácos elvonulás 2027"><meta property=og:description content="{len(H)} szállás képekkel, árakkal, autós idővel.">
 <style>{CSS}</style></head><body>
-<nav><div class=wrap><b>Elvonulás 2027</b><a href="elvonulas-2027.pdf">PDF</a></div></nav>
+<header class=hero><img class=hero-img src="{E(HERO)}" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'">
+<div class=hero-top><span class=logo>Elvonulás<b>2027</b></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF</a></div>
+<div class=hero-txt><p class=hero-kick>A srácokkal · tavasz 2027</p><h1>Erdő, dézsa,<br>öt srác.</h1><p class=hero-sub>{ndez} kiválogatott ház, ahol hangosan lehet nevetni.</p></div></header>
 <main class=wrap>
-<header><p class=kick>Ápr. 30. – máj. 4. · 5 fő</p><h1>Szállások</h1>
-<p class=sub>{ndez} szállás saját dézsával vagy jakuzzival, 5 külön ággyal, max. 60 000 Ft/fő.</p><p class=upd>Frissítve: {E(DATUM)}</p></header>
+<section class=facts>
+<div class=fact><span class=fi>📅</span><b>Ápr. 30. – máj. 4.</b><small>3 éjszaka, két dátum</small></div>
+<div class=fact><span class=fi>🛏️</span><b>5 fő · 5 ágy</b><small>mindenkinek külön</small></div>
+<div class=fact><span class=fi>🔥</span><b>Dézsa vagy jakuzzi</b><small>mindegyik házban</small></div>
+<div class=fact><span class=fi>💸</span><b>≤ 60 000 Ft/fő</b><small>minden díjjal</small></div>
+</section>
+<div class=status id=status><span>Frissítve: {E(DATUM)}</span></div>
 <div class=chips>{chip_html}</div>
 <div class=grid id=grid>{"".join(card(x, i) for i, x in enumerate(order))}</div>
 </main>

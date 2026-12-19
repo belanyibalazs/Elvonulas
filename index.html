@@ -111,11 +111,36 @@ dl{margin:0;display:grid;grid-template-columns:100px minmax(0,1fr)}dt,dd{padding
 .hearts{left:auto;right:58px;top:16px;bottom:auto}
 .cnt{right:10px;bottom:10px}
 .upd{font-size:13px;color:var(--mute);margin:8px 0 0}.me{margin-top:2px}
+.hero{position:relative;height:min(78vh,620px);min-height:440px;color:#fff;overflow:hidden;background:#1f3d2e}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(10,25,18,.85) 100%)}
+.hero-top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(16px,env(safe-area-inset-top)) 20px 0;max-width:1120px;margin:0 auto}
+.logo{font-weight:600;font-size:17px;letter-spacing:-.02em}.logo b{font-weight:700;margin-left:6px;opacity:.7}
+.hero-pdf{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);padding:7px 16px;border-radius:980px;font-size:14px;font-weight:600}
+.hero-txt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px 34px;max-width:1120px;margin:0 auto}
+.hero-kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+.hero h1{font:800 clamp(44px,11vw,84px)/.98 var(--fd);letter-spacing:-.045em;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero-sub{font-size:clamp(17px,2.4vw,21px);margin:14px 0 0;opacity:.92;max-width:520px}
+@media(min-width:1160px){.hero-top,.hero-txt{left:50%;transform:translateX(-50%);width:1120px}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:-22px 0 0;position:relative;z-index:3}
+@media(min-width:760px){.facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.fact{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:1px}
+.fi{font-size:20px;line-height:1;margin-bottom:8px}.fact b{font-size:16px;font-weight:600;letter-spacing:-.02em}.fact small{font-size:13px;color:var(--mute)}
+.status{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:18px 2px 0;font-size:13px;color:var(--mute)}
+.status .me{margin:0;font-size:13px}
+.chips{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:12px 20px;margin:10px -20px 0}
 </style></head><body>
-<nav><div class=wrap><b>Elvonulás 2027</b><a href="elvonulas-2027.pdf">PDF</a></div></nav>
+<header class=hero><img class=hero-img src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/8d84a4ee-3fbc-4d8c-a010-1f7c55a77556.jpeg?im_w=1600" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'">
+<div class=hero-top><span class=logo>Elvonulás<b>2027</b></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF</a></div>
+<div class=hero-txt><p class=hero-kick>A srácokkal · tavasz 2027</p><h1>Erdő, dézsa,<br>öt srác.</h1><p class=hero-sub>15 kiválogatott ház, ahol hangosan lehet nevetni.</p></div></header>
 <main class=wrap>
-<header><p class=kick>Ápr. 30. – máj. 4. · 5 fő</p><h1>Szállások</h1>
-<p class=sub>15 szállás saját dézsával vagy jakuzzival, 5 külön ággyal, max. 60 000 Ft/fő.</p><p class=upd>Frissítve: 2026. december 18.</p></header>
+<section class=facts>
+<div class=fact><span class=fi>📅</span><b>Ápr. 30. – máj. 4.</b><small>3 éjszaka, két dátum</small></div>
+<div class=fact><span class=fi>🛏️</span><b>5 fő · 5 ágy</b><small>mindenkinek külön</small></div>
+<div class=fact><span class=fi>🔥</span><b>Dézsa vagy jakuzzi</b><small>mindegyik házban</small></div>
+<div class=fact><span class=fi>💸</span><b>≤ 60 000 Ft/fő</b><small>minden díjjal</small></div>
+</section>
+<div class=status id=status><span>Frissítve: 2026. december 18.</span></div>
 <div class=chips><button data-f="all" class=on>Mind</button><button data-f="top">Ajánlott</button><button data-f="jo">Jó</button><button data-f="komp">Kompromisszum</button><button data-f="extra">Dézsa nélkül</button><span class=sep></span><button data-s="n" class=on>Ajánlás</button><button data-s="v">Legtöbb szív</button><button data-s="p">Legolcsóbb</button><button data-s="t">Legközelebb</button></div>
 <div class=grid id=grid><article class=card id="aframe" data-g="top" data-p="48822" data-t="126" data-n="0" data-v="0">
 <div class=ph><div class="gal " data-photos='[&quot;https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/8d84a4ee-3fbc-4d8c-a010-1f7c55a77556.jpeg?im_w=1200&quot;, &quot;https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/affc84a2-11f4-41ae-9fce-874dc4e65c8a.jpeg?im_w=1200&quot;, &quot;https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/df69178c-1502-4038-bfa3-edf0bd4c8d64.jpeg?im_w=1200&quot;, &quot;https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/d71dbdc8-33e3-431b-bb06-8894867f162c.jpeg?im_w=1200&quot;, &quot;https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/044aa50e-6891-4b4f-baad-b896d8db0405.jpeg?im_w=1200&quot;, &quot;https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/6fd62411-3b35-4080-9b66-fe7727acce32.jpeg?im_w=1200&quot;, &quot;https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/3bfff2bf-5c38-4cc4-ab36-a837814eda0f.jpeg?im_w=1200&quot;, &quot;https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6ODk4NTcwNjQwOTQ2NDc5MjQw/original/21908776-49de-412e-8d55-9739cff71573.jpeg?im_w=1200&quot;]'><div class=track><button class=sl data-i=0 aria-label="Kép 1"><img src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/8d84a4ee-3fbc-4d8c-a010-1f7c55a77556.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button><button class=sl data-i=1 aria-label="Kép 2"><img loading=lazy src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/affc84a2-11f4-41ae-9fce-874dc4e65c8a.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button><button class=sl data-i=2 aria-label="Kép 3"><img loading=lazy src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/df69178c-1502-4038-bfa3-edf0bd4c8d64.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button><button class=sl data-i=3 aria-label="Kép 4"><img loading=lazy src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/d71dbdc8-33e3-431b-bb06-8894867f162c.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button><button class=sl data-i=4 aria-label="Kép 5"><img loading=lazy src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/044aa50e-6891-4b4f-baad-b896d8db0405.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button><button class=sl data-i=5 aria-label="Kép 6"><img loading=lazy src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/6fd62411-3b35-4080-9b66-fe7727acce32.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button><button class=sl data-i=6 aria-label="Kép 7"><img loading=lazy src="https://a0.muscache.com/im/pictures/miso/Hosting-898570640946479240/original/3bfff2bf-5c38-4cc4-ab36-a837814eda0f.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button><button class=sl data-i=7 aria-label="Kép 8"><img loading=lazy src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6ODk4NTcwNjQwOTQ2NDc5MjQw/original/21908776-49de-412e-8d55-9739cff71573.jpeg?im_w=1200" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'"></button></div><span class=cnt>1 / 8</span></div><span class="badge top">Ajánlott</span>
@@ -597,7 +622,7 @@ $('#wdc').onclick=()=>{wd.hidden=true;pending=null};
 $('#wdo').onclick=()=>{const n=wdi.value.trim();if(!n)return wdi.focus();me=n.charAt(0).toUpperCase()+n.slice(1);ls.set('elv_me',me);wd.hidden=true;meLine();const p=pending;pending=null;p&&p()};
 wdi.addEventListener('keydown',e=>{if(e.key==='Enter')$('#wdo').click()});
 $$('#grid .like').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest('.card').id;const go=()=>{const m=state()[k]||{};send(k,m[me]?0:1)};me?go():ask(go)});
-function meLine(){let el=$('#meline');if(!el){el=document.createElement('p');el.id='meline';el.className='me';$('header').appendChild(el)}
+function meLine(){let el=$('#meline');if(!el){el=document.createElement('p');el.id='meline';el.className='me';$('#status').appendChild(el)}
  el.innerHTML=me?'Szavazol mint <b>'+me.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</b> · <a id=chg>nem te vagy?</a>':'Jelöld szívvel, ami tetszik – a többiek is látják.';
  const c=$('#chg');if(c)c.onclick=()=>ask(render)}
 meLine();render();load();setInterval(load,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
