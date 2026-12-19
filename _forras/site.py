@@ -64,8 +64,8 @@ def card(x, n):
     b = BADGE.get(x['g'])
     badge = f'<span class="badge {x["g"]}">{b}</span>' if b else ''
     wl = ' · '.join(x['wl']) or 'nincs dézsa'
-    return f'''<article class=card id="{x["k"]}" data-g="{x["g"]}" data-p="{pf(x)}" data-t="{mins(x["auto"])}" data-n="{n}">
-<div class=ph>{gallery(x, "")}{badge}</div>
+    return f'''<article class=card id="{x["k"]}" data-g="{x["g"]}" data-p="{pf(x)}" data-t="{mins(x["auto"])}" data-n="{n}" data-v="0">
+<div class=ph>{gallery(x, "")}{badge}<span class=hearts hidden></span></div>
 <button class=info>
 <span class=l1><span class=nm>{E(x["n"])}</span><span class=pr>{ft(pf(x))} Ft<small>/fő</small></span></span>
 <span class=l2>{E(x["pl"])}</span>
@@ -74,6 +74,7 @@ def card(x, n):
 <span class=pc><span class=pp><b>Jó</b>{E(x["jo"])}</span><span class=cc><b>Figyelj</b>{E(x["rossz"])}</span></span>
 <span class=more>Részletek és foglalás ›</span>
 </button>
+<div class=vote data-k="{x["k"]}"><button class=like aria-pressed=false><span class=h>♡</span> Tetszik</button><span class=who></span></div>
 <template>{sheet(x)}</template>
 </article>'''
 
@@ -81,7 +82,7 @@ CSS = open('site.css').read()
 JS = open('site.js').read()
 
 chips = [('all', 'Mind'), ('top', 'Ajánlott'), ('jo', 'Jó'), ('komp', 'Kompromisszum'), ('extra', 'Dézsa nélkül')]
-sorts = [('n', 'Ajánlás'), ('p', 'Legolcsóbb'), ('t', 'Legközelebb')]
+sorts = [('n', 'Ajánlás'), ('v', 'Legtöbb szív'), ('p', 'Legolcsóbb'), ('t', 'Legközelebb')]
 chip_html = ''.join(f'<button data-f="{k}"{" class=on" if k == "all" else ""}>{t}</button>' for k, t in chips) + '<span class=sep></span>' + \
             ''.join(f'<button data-s="{k}"{" class=on" if k == "n" else ""}>{t}</button>' for k, t in sorts)
 kies = ''.join(f'<li><a href="{E(u)}" target=_blank rel=noopener>{E(n)}</a> – {E(w)}</li>' for n, w, u in KIESETT)
@@ -110,6 +111,8 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <li>Autós idő: Kodály köröndtől, forgalom nélkül (Google Térkép).</li></ul></details>
 <details><summary>Megnéztük, de kiesett</summary><ul>{kies}</ul></details>
 <p class=end>Kedden és pénteken automatikusan frissül.</p></div></footer>
+<div class=who-dlg id=wd hidden><div class=wd-in><h3>Ki vagy?</h3><p>A neved mellé kerülnek a szíveid, így a többiek látják, kinek mi tetszik.</p>
+<div class=wd-names id=wdn></div><input id=wdi placeholder="Írd be a neved" maxlength=20 autocomplete=given-name><div class=wd-b><button id=wdc>Mégse</button><button id=wdo class=pri>Mentés</button></div></div></div>
 <div class=sheet id=sheet role=dialog aria-modal=true><button class=sh-x id=shx aria-label="Bezárás">✕</button><div class=sh-in id=shin></div></div>
 <div class=lb id=lb role=dialog aria-modal=true><div class=lb-top><span id=lbt></span><button id=lbx aria-label="Bezárás">✕</button></div>
 <div class=lb-track id=lbtr></div><div class=lb-nav><button id=lbp aria-label="Előző">‹</button><button id=lbn aria-label="Következő">›</button></div></div>

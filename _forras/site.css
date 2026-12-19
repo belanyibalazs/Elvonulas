@@ -69,3 +69,18 @@ dl{margin:0;display:grid;grid-template-columns:100px minmax(0,1fr)}dt,dd{padding
 .lb-s.z{display:block}.lb-s.z img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
 .lb-nav{position:absolute;top:50%;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}.lb-nav button{pointer-events:auto}
 @media(hover:none){.lb-nav{display:none}}
+.vote{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.like{border:1px solid var(--line);background:#fff;border-radius:980px;padding:7px 14px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.like .h{font-size:17px;line-height:1;color:#e0245e}
+.like[aria-pressed=true]{background:#fdecf1;border-color:#f6b9cb;color:#c2185b}
+.who{font-size:14px;color:var(--mute2)}.who b{font-weight:600;color:var(--ink)}
+.hearts{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.95);color:#c2185b;font-size:13px;font-weight:700;padding:3px 9px;border-radius:980px;box-shadow:0 1px 6px rgba(0,0,0,.15);pointer-events:none}
+.who-dlg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}
+.who-dlg[hidden]{display:none}
+.wd-in{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px 20px max(20px,env(safe-area-inset-bottom))}
+@media(min-width:600px){.who-dlg{align-items:center}.wd-in{border-radius:20px}}
+.wd-in h3{font:700 24px/1.2 var(--fd);margin:0 0 6px}.wd-in p{margin:0 0 14px;color:var(--mute2);font-size:15px}
+.wd-names{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.wd-names button{border:0;background:var(--bg2);border-radius:980px;padding:8px 14px;font-size:15px;cursor:pointer}
+.wd-in input{width:100%;font:16px var(--f);padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.wd-b{display:flex;gap:10px;margin-top:14px}.wd-b button{flex:1;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:600;background:var(--bg2);cursor:pointer}.wd-b .pri{background:var(--acc);color:#fff}
+.me{font-size:13px;color:var(--mute);margin-top:6px}.me a{color:var(--acc);text-decoration:underline;cursor:pointer}
