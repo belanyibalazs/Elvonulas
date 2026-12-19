@@ -51,7 +51,7 @@ BADGE = {'top': 'Ajánlott', 'extra': 'Dézsa nélkül'}
 def sheet(x):
     ex = f'<p class=note>{E(x["et"])}. A fejenkénti ár ezzel együtt értendő.</p>' if x['extra'] else ''
     rows = [('Ágyak', x['agy']), ('Környezet', x['kor']), ('Értékelés', x['ert']), ('Lemondás', x['lem']),
-            ('Autóval', x['auto'] + (f' · {x["km"]}' if x['km'] else '') + ', Kodály köröndtől')]
+            ('Autóval', x['auto'] + (f' · {x["km"]}' if x['km'] else '') + ', Solymártól')]
     dl = ''.join(f'<dt>{a}</dt><dd>{E(v)}</dd>' for a, v in rows)
     w0 = E((x['wl'] or ['–'])[0])
     return f'''{gallery(x, "big")}
@@ -130,7 +130,7 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <li>Az árak és szabad dátumok a {E(DATUM)}-i állapotot mutatják – foglalás előtt nézzétek meg újra.</li>
 <li>Írjátok meg előre: 5 barát, pihenés, nem buli. Több helyen ez feltétel.</li>
 <li>Szlovákiába autópálya-matrica kell. Hosszú hétvégén +20–40 perc.</li>
-<li>Autós idő: Kodály köröndtől, forgalom nélkül (Google Térkép).</li></ul></details>
+<li>Autós idő: Solymártól (Bálint, Benji; félúton Kodály körönd és Piliscsév között), forgalom nélkül (Google Térkép).</li></ul></details>
 <details><summary>Megnéztük, de kiesett</summary><ul>{kies}</ul></details>
 <p class=end>Kedden és pénteken automatikusan frissül.</p></div></footer>
 <div class=who-dlg id=wd hidden><div class=wd-in><h3>Ki vagy?</h3><p>A neved mellé kerülnek a szíveid, így a többiek látják, kinek mi tetszik.</p>

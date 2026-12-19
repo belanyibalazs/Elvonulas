@@ -37,7 +37,7 @@ def card(x, idx):
 {gal}
 <div class=kpi>
  <div class="k main"><span>fejenként</span><b>{ft(pf(x))} Ft</b></div>
- <div class=k><span>autóval</span><b>{E(x["auto"])}</b><em>{km[3:] if km else 'Kodály köröndtől'}</em></div>
+ <div class=k><span>autóval</span><b>{E(x["auto"])}</b><em>Solymártól{km}</em></div>
  <div class=k><span>wellness</span><div>{chips(x["wl"])}</div></div>
 </div>
 <div class=two>
@@ -132,11 +132,11 @@ pages.append(f'''<div class="page cover"><div class=cimg style="background-image
 <h1>Srácos<br>elvonulás 2027</h1><div class=sub>Erdei vagy hangulatos ház, saját dézsával vagy jakuzzival</div>
 <div class=facts3><div><span>Kik</span><b>5 fő</b></div><div><span>Mikor</span><b>ápr. 30. – máj. 4.</b></div><div><span>Keret</span><b>≤ 60 000 Ft/fő</b></div></div>
 <div class=verdict><div class=vh>Saját ajánlásom</div><div class=vt>A-Frame erdei faház – {ft(pf(H[0]))} Ft/fő</div>
-Tényleg az erdő közepén, saját dézsával és szaunával, 2 óra autóval. Ha a kinti vécé nem fér bele, a <b>Chata Koskónia</b> az olcsóbb, kényelmesebb párja; ha közel akartok maradni, az <b>Évi Vendégház</b> 51 percre van.</div>
+Tényleg az erdő közepén, saját dézsával és szaunával, bő 2 óra autóval. Ha a kinti vécé nem fér bele, a <b>Chata Koskónia</b> az olcsóbb, kényelmesebb párja; ha közel akartok maradni, az <b>Évi Vendégház</b> 51 percre van.</div>
 </div>{foot('1')}</div>''')
 pages.append(f'''<div class=page><div class=sh>A három legjobb</div><p class=lead>Koppints egy házra a részletekért.</p>
 {''.join(topcard(x) for x in top)}
-<div class=note>Az árak az egész házra, 3 éjre, 5 főre szólnak, a kötelező díjakkal. Fejenként mindig az olcsóbbik dátum ára számít, a kötelező dézsa-felárral együtt. Az autós idő a Kodály köröndtől értendő, forgalom nélkül (Google Térkép).</div>
+<div class=note>Az árak az egész házra, 3 éjre, 5 főre szólnak, a kötelező díjakkal. Fejenként mindig az olcsóbbik dátum ára számít, a kötelező dézsa-felárral együtt. Az autós idő Solymártól értendő (ott lakik Bálint és Benji, Kodály körönd és Piliscsév között), forgalom nélkül (Google Térkép).</div>
 {foot('2')}</div>''')
 def tpage(gs, title, lead):
     t = ''
