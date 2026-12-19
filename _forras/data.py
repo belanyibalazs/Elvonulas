@@ -133,3 +133,6 @@ MAPS = {
  'hrin': ('Hriňová, Szlovákia', False),
  'gh': ('Banská Štiavnica, Szlovákia', False),
 }
+
+# Erdős környék (szűrőhöz a weboldalon): erdő közepén vagy erdős üdülőövezetben, nem faluközpontban. Új háznál döntsd el a hirdetés alapján.
+ERDO = {'aframe', 'kosk', 'cald', 'johanka', 'ruzina', 'hrin'}

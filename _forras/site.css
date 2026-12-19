@@ -204,3 +204,19 @@ footer .end{text-align:center}
 #rdc button.on{background:#1d1d1f;color:#fff}
 #rdt{font-weight:600;color:#1d1d1f!important}
 .pros>span{display:block;-webkit-line-clamp:unset;overflow:visible}
+/* szűrő-csempék */
+.facts.flt{grid-template-columns:repeat(6,minmax(0,1fr))}
+.flt .tg{grid-column:span 2;background:#fff;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s;padding:12px 12px 11px}
+.flt .tg .fi{margin-bottom:6px}
+.flt .tg b{font-size:14px;line-height:1.2}
+.flt .tg small{font-size:12px;color:var(--mute)}
+.flt .tg.on{background:#1f3d2e;color:#fff}.flt .tg.on small{color:#bfe3cc;font-weight:600}
+.flt .tg:active{transform:scale(.97)}
+.flt .rng{grid-column:span 3;flex-direction:column;align-items:stretch;gap:2px;cursor:pointer}
+.rh{display:flex;align-items:center;gap:8px}.rh .fi{margin:0}.rng b{font-size:15px}
+.rng small{font-size:12px;color:var(--mute)}
+.rng input{width:100%;margin:8px 0 2px;accent-color:#1f3d2e;height:24px}
+@media(min-width:760px){.flt .tg{grid-column:span 2}.flt .rng{grid-column:span 3}}
+.fcount{display:flex;align-items:center;gap:12px;margin:12px 2px 0;font-size:13px;color:var(--mute)}
+.fcount button{border:0;background:none;color:#2f7a52;font:600 13px inherit;padding:0;cursor:pointer}
+.empty{background:#fff;border-radius:18px;padding:22px;text-align:center;color:var(--mute);margin:16px 0}

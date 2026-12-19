@@ -1,3 +1,4 @@
+import re
 # Srácos elvonulás 2027 – WEBOLDAL (GitHub Pages: belanyibalazs/Elvonulas)
 # Futtatás: python3 site.py  ->  site/index.html  (+ a PDF-et külön kell bemásolni elvonulas-2027.pdf néven)
 # Adatok: data.py (H, KIESETT, DATUM) + fotok.json (képek). Dizájn: letisztult, Apple-ihletésű.
@@ -76,7 +77,7 @@ def card(x, n):
     wl = ', '.join(x['wl']) or 'nincs dézsa'
     q, exact = MAPS.get(x['k'], (x['pl'], False))
     mu = 'https://www.google.com/maps/search/?api=1&query=' + quote(q)
-    return f'''<article class=card id="{x["k"]}" data-g="{x["g"]}" data-p="{pf(x)}" data-t="{mins(x["auto"])}" data-n="{n}" data-v="0">
+    return f'''<article class=card id="{x["k"]}" data-g="{x["g"]}" data-p="{pf(x)}" data-t="{mins(x["auto"])}" data-j="{1 if any(re.search(r"dézsa|jakuzzi|pezsgő|masszázskád", w, re.I) for w in x["wl"]) else 0}" data-e="{1 if x["k"] in ERDO else 0}" data-z="{1 if any(re.search(r"szauna", w, re.I) for w in x["wl"]) else 0}" data-n="{n}" data-v="0">
 <div class=ph>{gallery(x, "")}{badge}
 <button class=like aria-pressed=false aria-label="Tetszik">{HEART}</button>
 <button class=nope aria-pressed=false aria-label="Nem tetszik">{THUMB}</button>
@@ -114,15 +115,17 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <div class=hero-txt><h1>Elvonulás 2027</h1><p class=hero-sub>Ápr. 30. – máj. 4. · {len(H)} ház · koppints egyre a részletekért</p></div>
 </header>
 <main class=wrap>
-<section class=facts>
-<div class=fact><span class=fi>🛁</span><div><b>Jakuzzi vagy dézsa</b><small>a legfontosabb</small></div></div>
-<div class=fact><span class=fi>🌲</span><div><b>Erdő közepén</b><small>szomszéd nélkül</small></div></div>
-<div class=fact><span class=fi>🍽️</span><div><b>Nagy közös asztal</b><small>főzés, társas, pia</small></div></div>
-<div class=fact><span class=fi>💸</span><div><b>≤ 60 000 Ft/fő</b><small>5 fő · 5 ágy · 3 éj</small></div></div>
+<section class="facts flt">
+<button class="fact tg" data-x=j aria-pressed=false><span class=fi>🛁</span><b>Jakuzzi / dézsa</b><small>mindegy</small></button>
+<button class="fact tg" data-x=e aria-pressed=false><span class=fi>🌲</span><b>Erdős környék</b><small>mindegy</small></button>
+<button class="fact tg" data-x=z aria-pressed=false><span class=fi>🔥</span><b>Szauna</b><small>mindegy</small></button>
+<label class="fact rng"><span class=rh><span class=fi>💸</span><b id=pv></b></span><small>fejenként, legfeljebb</small><input type=range id=pr min=20000 max=60000 step=1000 value=60000></label>
+<label class="fact rng"><span class=rh><span class=fi>🚗</span><b id=tv></b></span><small>autóval, legfeljebb</small><input type=range id=tr min=30 max=180 step=10 value=180></label>
 </section>
+<div class=fcount><span id=fc></span><button id=frs hidden>Szűrők törlése</button></div>
 <div class=status id=status><span>Frissítve: {E(DATUM)}</span></div>
 <div class=chips>{chip_html}</div>
-<div class=grid id=grid>{"".join(card(x, i) for i, x in enumerate(order))}</div>
+<p class=empty id=empty hidden>Egy ház sem felel meg ezeknek a szűrőknek – lazíts valamelyiken.</p><div class=grid id=grid>{"".join(card(x, i) for i, x in enumerate(order))}</div>
 </main>
 <footer><div class=wrap>
 <details><summary>Jó tudni</summary><ul>

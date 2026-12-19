@@ -27,9 +27,20 @@ addEventListener('popstate',()=>{const k=stack.pop();if(k==='lb')lbClose();else 
 addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)history.back();if(lb.classList.contains('open')){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
 wire($('#grid'));
 let f='all',so='n';const grid=$('#grid');
-function apply(){const cs=$$('.card',grid);cs.sort((a,b)=>a.dataset[so]-b.dataset[so]).forEach(c=>grid.appendChild(c));cs.forEach(c=>c.hidden=!(f==='all'||c.dataset.g===f))}
+const F={j:0,e:0,z:0,p:60000,t:180},F0=JSON.stringify(F);try{Object.assign(F,JSON.parse(localStorage.getItem('elv_flt')||'{}'))}catch(e){}
+const pr=$('#pr'),tr=$('#tr'),fmtP=v=>v.toLocaleString('hu-HU').replace(/\u00a0/g,' ')+' Ft',fmtT=m=>m<60?m+' perc':Math.floor(m/60)+' óra'+(m%60?' '+m%60+' perc':'');
+function ok(c){const d=c.dataset;return(!F.j||d.j==='1')&&(!F.e||d.e==='1')&&(!F.z||d.z==='1')&&+d.p<=F.p&&+d.t<=F.t}
+function apply(){const cs=$$('.card',grid);cs.sort((a,b)=>a.dataset[so]-b.dataset[so]).forEach(c=>grid.appendChild(c));let n=0;cs.forEach(c=>{const v=(f==='all'||c.dataset.g===f)&&ok(c);c.hidden=!v;n+=v});
+ $$('[data-x]').forEach(b=>{const on=!!F[b.dataset.x];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'✓ csak ilyen':'mindegy'});
+ pr.value=F.p;tr.value=F.t;$('#pv').textContent=fmtP(F.p);$('#tv').textContent=fmtT(F.t);
+ const act=JSON.stringify(F)!==F0;$('#fc').textContent=act||f!=='all'?n+' / '+cs.length+' ház látszik':cs.length+' ház';$('#frs').hidden=!act;$('#empty').hidden=n>0;
+ try{localStorage.setItem('elv_flt',JSON.stringify(F))}catch(e){}}
+$$('[data-x]').forEach(b=>b.onclick=()=>{F[b.dataset.x]=F[b.dataset.x]?0:1;apply()});
+pr.oninput=()=>{F.p=+pr.value;apply()};tr.oninput=()=>{F.t=+tr.value;apply()};
+$('#frs').onclick=()=>{Object.assign(F,JSON.parse(F0));apply()};
+
 $$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply()});
-$$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(x=>x.classList.remove('on'));b.classList.add('on');so=b.dataset.s;apply()});
+$$('[data-s]').forEach(b=>b.onclick=()=>{$$('[data-s]').forEach(x=>x.classList.remove('on'));b.classList.add('on');so=b.dataset.s;apply()});apply();
 }
 {
 // ===== Szavazás: Google Űrlap (írás) + a válasz-táblázat (olvasás) =====
