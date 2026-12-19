@@ -163,3 +163,16 @@ main.wrap{background:transparent}
 footer{border:0;padding:10px 0 48px}
 footer details{background:#fff;border-radius:20px;padding:0 18px;margin-top:12px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 footer .end{text-align:center}
+
+/* fejléc kép nélkül */
+.hero{height:auto;min-height:0;background:radial-gradient(120% 90% at 100% 0%,#3e7c5c 0%,rgba(62,124,92,0) 55%),linear-gradient(160deg,#1c3a2b 0%,#16301f 100%);border-radius:0 0 32px 32px;padding-bottom:56px}
+.hero:after{display:none}
+.hero-top,.hero-txt{position:relative;left:auto;right:auto;bottom:auto;transform:none;width:auto}
+.hero-top{padding:max(18px,env(safe-area-inset-top)) 20px 0}
+.hero-txt{padding:42px 20px 0}
+@media(min-width:1160px){.hero-top,.hero-txt{left:auto;transform:none;width:auto}}
+.hero-kick{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:980px;font-size:12px;letter-spacing:.08em;margin-bottom:16px}
+.hero h1{text-shadow:none;font-size:clamp(46px,12vw,88px)}
+.hero h1 br+*{color:#9fd4b5}
+.hero-sub{color:#cfe3d7;opacity:1}
+.facts{margin-top:-34px}

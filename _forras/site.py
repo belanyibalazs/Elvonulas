@@ -108,9 +108,10 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <meta name=theme-color content="#ffffff"><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content="Elvonulás">
 <meta property=og:title content="Srácos elvonulás 2027"><meta property=og:description content="{len(H)} szállás képekkel, árakkal, autós idővel.">
 <style>{CSS}</style></head><body>
-<header class=hero><img class=hero-img src="{E(HERO)}" alt="" onerror="this.onerror=null;this.src='img/aframe0.jpg'">
-<div class=hero-top><span class=logo>Elvonulás<b>2027</b></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF</a></div>
-<div class=hero-txt><p class=hero-kick>A srácokkal · tavasz 2027</p><h1>Erdő, dézsa,<br>öt srác.</h1><p class=hero-sub>{ndez} kiválogatott ház, ahol hangosan lehet nevetni.</p></div></header>
+<header class=hero>
+<div class=hero-top><span class=logo>🌲 Elvonulás <b>2027</b></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF ↓</a></div>
+<div class=hero-txt><span class=hero-kick>A srácokkal · tavasz 2027</span><h1>Erdő, dézsa,<br>öt srác.</h1><p class=hero-sub>{ndez} kiválogatott ház, ahol hangosan lehet nevetni. Koppints bármelyikre a részletekért.</p></div>
+</header>
 <main class=wrap>
 <section class=facts>
 <div class=fact><span class=fi>📅</span><b>Ápr. 30. – máj. 4.</b><small>3 éjszaka, két dátum</small></div>
