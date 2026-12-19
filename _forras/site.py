@@ -109,15 +109,14 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <meta property=og:title content="Srácos elvonulás 2027"><meta property=og:description content="{len(H)} szállás képekkel, árakkal, autós idővel.">
 <style>{CSS}</style></head><body>
 <header class=hero>
-<div class=hero-top><span class=logo></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF ↓</a></div>
-<div class=hero-txt><span class=hero-kick>Ápr. 30. – máj. 4.</span><h1>Elvonulás 2027</h1><p class=hero-sub>{ndez} ház, mindegyikben dézsa vagy jakuzzi. Koppints egy házra a részletekért.</p></div>
+<div class=hero-txt><h1>Elvonulás 2027</h1><p class=hero-sub>{ndez} ház, mindegyikben dézsa vagy jakuzzi. Koppints egy házra a részletekért.</p></div>
 </header>
 <main class=wrap>
 <section class=facts>
-<div class=fact><span class=fi>📅</span><b>Ápr. 30. – máj. 4.</b><small>3 éjszaka, két dátum</small></div>
-<div class=fact><span class=fi>🛏️</span><b>5 fő · 5 ágy</b><small>mindenkinek külön</small></div>
-<div class=fact><span class=fi>🔥</span><b>Dézsa vagy jakuzzi</b><small>mindegyik házban</small></div>
-<div class=fact><span class=fi>💸</span><b>≤ 60 000 Ft/fő</b><small>minden díjjal</small></div>
+<div class=fact><span class=fi>📅</span><div><b>Ápr. 30. – máj. 4.</b><small>3 éjszaka</small></div></div>
+<div class=fact><span class=fi>🛏️</span><div><b>5 fő · 5 ágy</b><small>mindenkinek külön</small></div></div>
+<div class=fact><span class=fi>🔥</span><div><b>Dézsa/jakuzzi</b><small>mindegyik házban</small></div></div>
+<div class=fact><span class=fi>💸</span><div><b>≤ 60 000 Ft/fő</b><small>minden díjjal</small></div></div>
 </section>
 <div class=status id=status><span>Frissítve: {E(DATUM)}</span></div>
 <div class=chips>{chip_html}</div>

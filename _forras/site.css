@@ -176,3 +176,17 @@ footer .end{text-align:center}
 .hero h1 br+*{color:#9fd4b5}
 .hero-sub{color:#cfe3d7;opacity:1}
 .facts{margin-top:-34px}
+
+/* kompaktabb fejléc */
+.hero{padding-bottom:44px;border-radius:0 0 28px 28px}
+.hero-txt{padding:max(22px,env(safe-area-inset-top)) 20px 0}
+.hero-kick{margin-bottom:12px;padding:5px 11px}
+.hero h1{font-size:clamp(36px,9vw,64px)}
+.hero-sub{font-size:16px;margin-top:10px}
+.facts{margin-top:-28px;gap:8px}
+.fact{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;border-radius:16px}
+.fi{margin:0;font-size:20px;flex:none}
+.fact b{font-size:14.5px;line-height:1.25}.fact small{font-size:12px}
+.fact>div{display:flex;flex-direction:column;min-width:0}
+.status{margin-top:14px}
+.hero-txt{padding-top:max(26px,env(safe-area-inset-top))}

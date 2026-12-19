@@ -183,17 +183,30 @@ footer .end{text-align:center}
 .hero h1 br+*{color:#9fd4b5}
 .hero-sub{color:#cfe3d7;opacity:1}
 .facts{margin-top:-34px}
+
+/* kompaktabb fejléc */
+.hero{padding-bottom:44px;border-radius:0 0 28px 28px}
+.hero-txt{padding:max(22px,env(safe-area-inset-top)) 20px 0}
+.hero-kick{margin-bottom:12px;padding:5px 11px}
+.hero h1{font-size:clamp(36px,9vw,64px)}
+.hero-sub{font-size:16px;margin-top:10px}
+.facts{margin-top:-28px;gap:8px}
+.fact{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;border-radius:16px}
+.fi{margin:0;font-size:20px;flex:none}
+.fact b{font-size:14.5px;line-height:1.25}.fact small{font-size:12px}
+.fact>div{display:flex;flex-direction:column;min-width:0}
+.status{margin-top:14px}
+.hero-txt{padding-top:max(26px,env(safe-area-inset-top))}
 </style></head><body>
 <header class=hero>
-<div class=hero-top><span class=logo></span><a class=hero-pdf href="elvonulas-2027.pdf">PDF ↓</a></div>
-<div class=hero-txt><span class=hero-kick>Ápr. 30. – máj. 4.</span><h1>Elvonulás 2027</h1><p class=hero-sub>15 ház, mindegyikben dézsa vagy jakuzzi. Koppints egy házra a részletekért.</p></div>
+<div class=hero-txt><h1>Elvonulás 2027</h1><p class=hero-sub>15 ház, mindegyikben dézsa vagy jakuzzi. Koppints egy házra a részletekért.</p></div>
 </header>
 <main class=wrap>
 <section class=facts>
-<div class=fact><span class=fi>📅</span><b>Ápr. 30. – máj. 4.</b><small>3 éjszaka, két dátum</small></div>
-<div class=fact><span class=fi>🛏️</span><b>5 fő · 5 ágy</b><small>mindenkinek külön</small></div>
-<div class=fact><span class=fi>🔥</span><b>Dézsa vagy jakuzzi</b><small>mindegyik házban</small></div>
-<div class=fact><span class=fi>💸</span><b>≤ 60 000 Ft/fő</b><small>minden díjjal</small></div>
+<div class=fact><span class=fi>📅</span><div><b>Ápr. 30. – máj. 4.</b><small>3 éjszaka</small></div></div>
+<div class=fact><span class=fi>🛏️</span><div><b>5 fő · 5 ágy</b><small>mindenkinek külön</small></div></div>
+<div class=fact><span class=fi>🔥</span><div><b>Dézsa/jakuzzi</b><small>mindegyik házban</small></div></div>
+<div class=fact><span class=fi>💸</span><div><b>≤ 60 000 Ft/fő</b><small>minden díjjal</small></div></div>
 </section>
 <div class=status id=status><span>Frissítve: 2026. december 18.</span></div>
 <div class=chips><button data-f="all" class=on>Mind</button><button data-f="top">Ajánlott</button><button data-f="jo">Jó</button><button data-f="komp">Kompromisszum</button><button data-f="extra">Dézsa nélkül</button><span class=sep></span><button data-s="n" class=on>Ajánlás</button><button data-s="v">Legtöbb szív</button><button data-s="p">Legolcsóbb</button><button data-s="t">Legközelebb</button></div>
