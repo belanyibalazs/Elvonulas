@@ -69,6 +69,7 @@ def sheet(x):
 <div class=sh-cta><a class=cta href="{E(x["url"])}" target=_blank rel=noopener>Megnézem: {E(x["site"])} ↗</a></div>'''
 
 HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class=hp d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.8C19.5 15.9 12 20.5 12 20.5Z"/></svg>'
+THUMB = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class=tp d="M10 15H5.5A2.5 2.5 0 0 1 3 12.2l1.2-6A2.5 2.5 0 0 1 6.7 4H14v10l-3.2 5.3a1.5 1.5 0 0 1-2.7-1.2L10 15Zm4-11h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3"/></svg>'
 def card(x, n):
     b = BADGE.get(x['g'])
     badge = f'<span class="badge {x["g"]}">{b}</span>' if b else ''
@@ -78,6 +79,7 @@ def card(x, n):
     return f'''<article class=card id="{x["k"]}" data-g="{x["g"]}" data-p="{pf(x)}" data-t="{mins(x["auto"])}" data-n="{n}" data-v="0">
 <div class=ph>{gallery(x, "")}{badge}
 <button class=like aria-pressed=false aria-label="Tetszik">{HEART}</button>
+<button class=nope aria-pressed=false aria-label="Nem tetszik">{THUMB}</button>
 <a class=pin href="{mu}" target=_blank rel=noopener aria-label="Térkép{"" if exact else " (környék)"}">{PIN}</a></div>
 <button class=info>
 <span class=l1><span class=nm>{E(x["n"])}</span><span class=pr>{ft(pf(x))} Ft</span></span>
@@ -133,6 +135,9 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <p class=end>Kedden és pénteken automatikusan frissül.</p></div></footer>
 <div class=who-dlg id=wd hidden><div class=wd-in><h3>Ki vagy?</h3><p>A neved mellé kerülnek a szíveid, így a többiek látják, kinek mi tetszik.</p>
 <div class=wd-names id=wdn></div><input id=wdi placeholder="Írd be a neved" maxlength=20 autocomplete=given-name><div class=wd-b><button id=wdc>Mégse</button><button id=wdo class=pri>Mentés</button></div></div></div>
+<div class=who-dlg id=rd hidden><div class=wd-in><h3>Miért nem tetszik?</h3><p id=rdt></p>
+<div class=wd-names id=rdc><button>Drága</button><button>Messze van</button><button>Nincs erdő</button><button>Nincs jakuzzi</button><button>Kevés hely / ágy</button><button>Szomszédok</button><button>Nem tetszik a ház</button></div>
+<input id=rdi placeholder="Vagy írd le pár szóban…" maxlength=100><div class=wd-b><button id=rdx>Mégse</button><button id=rdo class=pri>Küldés</button></div></div></div>
 <div class=sheet id=sheet role=dialog aria-modal=true><button class=sh-x id=shx aria-label="Bezárás">✕</button><div class=sh-in id=shin></div></div>
 <div class=lb id=lb role=dialog aria-modal=true><div class=lb-top><span id=lbt></span><button id=lbx aria-label="Bezárás">✕</button></div>
 <div class=lb-track id=lbtr></div><div class=lb-nav><button id=lbp aria-label="Előző">‹</button><button id=lbn aria-label="Következő">›</button></div></div>

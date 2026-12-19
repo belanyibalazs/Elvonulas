@@ -194,3 +194,12 @@ footer .end{text-align:center}
 .sh-cta{z-index:10}
 .sheet{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .lb{overscroll-behavior:contain;touch-action:pan-x pan-y}
+
+.nope{position:absolute;top:58px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 8px rgba(0,0,0,.18);padding:0;transition:transform .15s}
+.nope:active{transform:scale(.88)}
+.nope .tp{fill:none;stroke:#1d1d1f;stroke-width:1.8;stroke-linejoin:round}
+.nope[aria-pressed=true]{background:#1d1d1f}.nope[aria-pressed=true] .tp{stroke:#fff;fill:#fff}
+.who{color:inherit;font-weight:400;display:flex;flex-direction:column;gap:4px}
+.who .yes{color:#c2185b;font-weight:600}.who .no{color:#8a4b2a;font-size:14px}.who .no b{font-weight:600}
+#rdc button.on{background:#1d1d1f;color:#fff}
+#rdt{font-weight:600;color:#1d1d1f!important}

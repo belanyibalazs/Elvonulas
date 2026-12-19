@@ -40,14 +40,18 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let me=ls.get('elv_me','');let remote={};let local=ls.get('elv_local',[]);// local: [{n,k,v,t}]
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
 async function load(){try{const res=await fetch(SHEET+'&_='+Date.now());if(!res.ok)throw 0;const rows=parseCSV(await res.text()).slice(1);const ev=[];
- rows.forEach(r=>{try{const o=JSON.parse(r[1]);if(o&&o.n&&o.k)ev.push(o)}catch(e){}});ev.sort((a,b)=>a.t-b.t);remote={};ev.forEach(o=>{(remote[o.k]??={})[o.n.trim()]=o.v});
+ rows.forEach(r=>{try{const o=JSON.parse(r[1]);if(o&&o.n&&o.k)ev.push(o)}catch(e){}});ev.sort((a,b)=>a.t-b.t);remote={};ev.forEach(o=>{(remote[o.k]??={})[o.n.trim()]={v:o.v,r:o.r||''}});
  local=local.filter(l=>!ev.some(o=>o.n===l.n&&o.k===l.k&&o.t>=l.t));ls.set('elv_local',local)}catch(e){}render()}
-function state(){const s=JSON.parse(JSON.stringify(remote));local.forEach(o=>{(s[o.k]??={})[o.n]=o.v});return s}
+function state(){const s=JSON.parse(JSON.stringify(remote));local.forEach(o=>{(s[o.k]??={})[o.n]={v:o.v,r:o.r||''}});return s}
 function names(){const set=new Set();Object.values(state()).forEach(m=>Object.keys(m).forEach(n=>set.add(n)));return[...set]}
-function render(){const s=state();$$('#grid .card').forEach(card=>{const k=card.id,m=s[k]||{},likers=Object.keys(m).filter(n=>m[n]);
- const b=card.querySelector('.like'),on=!!(me&&m[me]);b.setAttribute('aria-pressed',on);
- card.querySelector('.who').textContent=likers.length?'♥ '+likers.join(', '):'';card.dataset.v=-likers.length})}
-async function send(k,v){const o={n:me,k,v,t:Date.now()};local.push(o);ls.set('elv_local',local);render();
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function render(){const s=state();$$('#grid .card').forEach(card=>{const k=card.id,m=s[k]||{},ns=Object.keys(m);
+ const likers=ns.filter(n=>m[n].v===1),haters=ns.filter(n=>m[n].v===-1),mine=me&&m[me]?m[me].v:0;
+ card.querySelector('.like').setAttribute('aria-pressed',mine===1);card.querySelector('.nope').setAttribute('aria-pressed',mine===-1);
+ let h='';if(likers.length)h+='<span class=yes>♥ '+likers.map(esc).join(', ')+'</span>';
+ if(haters.length)h+='<span class=no>👎 '+haters.map(n=>'<b>'+esc(n)+'</b>'+(m[n].r?': '+esc(m[n].r):'')).join(' · ')+'</span>';
+ card.querySelector('.who').innerHTML=h;card.dataset.v=haters.length*1-likers.length*2})}
+async function send(k,v,r){const o={n:me,k,v,t:Date.now()};if(r)o.r=r;local.push(o);ls.set('elv_local',local);render();
  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:JSON.stringify(o)})})}catch(e){}}
 const wd=$('#wd'),wdi=$('#wdi');let pending=null;
 function ask(then){pending=then;wdi.value=me;$('#wdn').innerHTML=names().map(n=>'<button>'+n.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</button>').join('');
@@ -55,9 +59,16 @@ function ask(then){pending=then;wdi.value=me;$('#wdn').innerHTML=names().map(n=>
 $('#wdc').onclick=()=>{wd.hidden=true;pending=null};
 $('#wdo').onclick=()=>{const n=wdi.value.trim();if(!n)return wdi.focus();me=n.charAt(0).toUpperCase()+n.slice(1);ls.set('elv_me',me);wd.hidden=true;meLine();const p=pending;pending=null;p&&p()};
 wdi.addEventListener('keydown',e=>{if(e.key==='Enter')$('#wdo').click()});
-$$('#grid .like').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest('.card').id;const go=()=>{const m=state()[k]||{};send(k,m[me]?0:1)};me?go():ask(go)});
+const cur=k=>{const m=state()[k]||{};return m[me]?m[me].v:0};
+$$('#grid .like').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest('.card').id;const go=()=>send(k,cur(k)===1?0:1);me?go():ask(go)});
+const rd=$('#rd'),rdi=$('#rdi');let rk=null;
+function why(k){rk=k;rdi.value='';$('#rdt').textContent=document.getElementById(k).querySelector('.nm').textContent;$$('#rdc button').forEach(b=>b.classList.remove('on'));rd.hidden=false}
+$$('#rdc button').forEach(b=>b.onclick=()=>{b.classList.toggle('on')});
+$('#rdx').onclick=()=>{rd.hidden=true;rk=null};
+$('#rdo').onclick=()=>{const chips=$$('#rdc button.on').map(b=>b.textContent),t=rdi.value.trim();const r=[...chips,t].filter(Boolean).join(', ').slice(0,140);rd.hidden=true;send(rk,-1,r||'');rk=null};
+$$('#grid .nope').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest('.card').id;const go=()=>{cur(k)===-1?send(k,0):why(k)};me?go():ask(go)});
 function meLine(){let el=$('#meline');if(!el){el=document.createElement('p');el.id='meline';el.className='me';$('#status').appendChild(el)}
- el.innerHTML=me?'Szavazol mint <b>'+me.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</b> · <a id=chg>nem te vagy?</a>':'Jelöld szívvel, ami tetszik – a többiek is látják.';
+ el.innerHTML=me?'Szavazol mint <b>'+me.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</b> · <a id=chg>nem te vagy?</a>':'Jelöld szívvel, ami tetszik, 👎-vel, ami nem – a többiek is látják.';
  const c=$('#chg');if(c)c.onclick=()=>ask(render)}
 meLine();render();load();setInterval(load,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
