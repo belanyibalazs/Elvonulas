@@ -56,15 +56,15 @@ def sheet(x):
     w0 = E((x['wl'] or ['–'])[0])
     return f'''{gallery(x, "big")}
 <div class=sh-body>
-<p class=kick>{E(x["tag"])}</p>
+<div class=sh-head><p class=kick>{E(x["tag"])}</p>
 <h2>{E(x["n"])}</h2>
 <p class=sh-loc>{E(x["pl"])}</p><p class=sh-map>{maplink(x, "map big")}</p>
-<div class=big3><div><b>{ft(pf(x))} Ft</b><span>fejenként</span></div><div><b>{E(short(x["auto"]))}</b><span>autóval</span></div><div><b>{w0}</b><span>wellness</span></div></div>
-<h4>Ár az egész házra · 3 éj · 5 fő</h4>{prices(x)}{ex}
-<h4>Röviden</h4><dl>{dl}</dl>
-<h4 class=g>Ami jó</h4><p>{E(x["jo"])}</p>
-<h4 class=r>Amire figyelj</h4><p>{E(x["rossz"])}</p>
-<h4>Kérdezd meg</h4><p>{E(x["kerd"])}</p>
+<div class=big3><div><i>💸</i><b>{ft(pf(x))} Ft</b><span>fejenként</span></div><div><i>🚗</i><b>{E(short(x["auto"]))}</b><span>autóval</span></div><div><i>🔥</i><b>{w0}</b><span>wellness</span></div></div></div>
+<div class=box><h4>💰 Ár az egész házra · 3 éj · 5 fő</h4>{prices(x)}{ex}</div>
+<div class=box><h4>📋 Röviden</h4><dl>{dl}</dl></div>
+<div class="box good"><h4>👍 Ami jó</h4><p>{E(x["jo"])}</p></div>
+<div class="box bad"><h4>⚠️ Amire figyelj</h4><p>{E(x["rossz"])}</p></div>
+<div class="box ask"><h4>💬 Kérdezd meg a házigazdát</h4><p>{E(x["kerd"])}</p></div>
 </div>
 <div class=sh-cta><a class=cta href="{E(x["url"])}" target=_blank rel=noopener>Megnézem: {E(x["site"])} ↗</a></div>'''
 
@@ -82,9 +82,10 @@ def card(x, n):
 <button class=info>
 <span class=l1><span class=nm>{E(x["n"])}</span><span class=pr>{ft(pf(x))} Ft</span></span>
 <span class=l2><span>{E(x["pl"])}</span><span class=pf>/fő</span></span>
-<span class=l3>{E(x["auto"])} · {E(wl)}</span>
+<span class=meta><span class=car>🚗 {E(x["auto"])}</span>{"".join(f"<span class=tg>{E(w)}</span>" for w in x["wl"]) or "<span class='tg no'>nincs dézsa</span>"}</span>
 <span class=pros><span class=p>{E(x["jo"])}</span><span class=m>{E(x["rossz"])}</span></span>
 <span class=who></span>
+<span class=go>Részletek és foglalás<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </button>
 <template>{sheet(x)}</template>
 </article>'''

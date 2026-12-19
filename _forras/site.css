@@ -122,3 +122,44 @@ dl{margin:0;display:grid;grid-template-columns:100px minmax(0,1fr)}dt,dd{padding
 .status{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:18px 2px 0;font-size:13px;color:var(--mute)}
 .status .me{margin:0;font-size:13px}
 .chips{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:12px 20px;margin:10px -20px 0}
+
+/* ---- v3 dizájn ---- */
+body{background:#f2f2f5}
+main.wrap{background:transparent}
+.grid{gap:22px;padding-top:18px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.07);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.12)}}
+.card .gal{border-radius:0}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.info:active{background:#fafafa}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.car{font-size:14px;color:var(--mute2);margin-right:4px}
+.tg{font-size:12.5px;font-weight:600;background:#e8f2ec;color:#1f6b45;padding:3px 9px;border-radius:980px}.tg.no{background:#fbe9e2;color:#b4532a}
+.pros{margin-top:14px;padding-top:12px;border-top:1px solid #f0f0f2}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:4px;background:#1d1d1f;color:#fff;border-radius:14px;padding:12px;font-size:15px;font-weight:600;transform:translateY(0)}
+.pros+.who+.go,.who+.go{margin-top:14px}
+.info .go{margin-top:16px}
+.chips{background:rgba(242,242,245,.88)}
+.chips button{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chips button.on{background:#1d1d1f}
+.fact{box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.08)}
+/* részletek lap */
+.sheet{background:#f2f2f5}
+.sh-body{padding:0 16px 120px;margin-top:-28px;position:relative;z-index:2}
+.sh-body>.kick,.sh-body>h2,.sh-body>.sh-loc,.sh-body>.sh-map,.sh-body>.big3{background:#fff}
+.sh-head{background:#fff;border-radius:24px;padding:22px 20px 18px;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.sh-body h2{font-size:28px}
+.sh-head .sh-loc{margin:4px 0 12px}.sh-head .sh-map{margin:0 0 16px}
+.big3{border:0;padding:0;gap:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.big3 div{background:#f5f5f7;border-radius:16px;padding:12px 6px;border:0!important}
+.big3 i{font-style:normal;font-size:18px;margin-bottom:4px}
+.box{background:#fff;border-radius:20px;padding:16px 18px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.box h4{margin:0 0 8px!important;color:#1d1d1f!important;text-transform:none!important;letter-spacing:-.01em!important;font-size:16px!important}
+.box .row:last-child{border:0}.box dl dt:nth-last-child(2),.box dl dd:last-child{border:0}
+.box.good{background:#e9f5ee}.box.bad{background:#fdf0ea}.box.ask{background:#eef2fb}
+.sh-cta{background:rgba(242,242,245,.9)}
+.cta{border-radius:16px}
+/* lábléc */
+footer{border:0;padding:10px 0 48px}
+footer details{background:#fff;border-radius:20px;padding:0 18px;margin-top:12px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+footer .end{text-align:center}
