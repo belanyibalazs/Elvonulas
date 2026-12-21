@@ -51,9 +51,9 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let me=ls.get('elv_me','');let remote={};let local=ls.get('elv_local',[]);// local: [{n,k,v,t}]
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
 async function load(){try{const res=await fetch(SHEET+'&_='+Date.now());if(!res.ok)throw 0;const rows=parseCSV(await res.text()).slice(1);const ev=[];
- rows.forEach(r=>{try{const o=JSON.parse(r[1]);if(o&&o.n&&o.k)ev.push(o)}catch(e){}});ev.sort((a,b)=>a.t-b.t);remote={};ev.forEach(o=>{(remote[o.k]??={})[o.n.trim()]={v:o.v,r:o.r||''}});
+ rows.forEach(r=>{try{const o=JSON.parse(r[1]);if(o&&o.n&&o.k)ev.push(o)}catch(e){}});ev.sort((a,b)=>a.t-b.t);remote={};ev.forEach(o=>{(remote[o.k]??={})[o.n.trim()]={v:o.v,r:o.r||'',p:o.p||[]}});
  local=local.filter(l=>!ev.some(o=>o.n===l.n&&o.k===l.k&&o.t>=l.t));ls.set('elv_local',local)}catch(e){}render()}
-function state(){const s=JSON.parse(JSON.stringify(remote));local.forEach(o=>{(s[o.k]??={})[o.n]={v:o.v,r:o.r||''}});return s}
+function state(){const s=JSON.parse(JSON.stringify(remote));local.forEach(o=>{(s[o.k]??={})[o.n]={v:o.v,r:o.r||'',p:o.p||[]}});return s}
 function names(){const set=new Set();Object.values(state()).forEach(m=>Object.keys(m).forEach(n=>set.add(n)));return[...set]}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function render(){const s=state();$$('#grid .card').forEach(card=>{const k=card.id,m=s[k]||{},ns=Object.keys(m);
@@ -61,8 +61,12 @@ function render(){const s=state();$$('#grid .card').forEach(card=>{const k=card.
  card.querySelector('.like').setAttribute('aria-pressed',mine===1);card.querySelector('.nope').setAttribute('aria-pressed',mine===-1);
  let h='';if(likers.length)h+='<span class=yes>♥ '+likers.map(esc).join(', ')+'</span>';
  if(haters.length)h+='<span class=no>👎 '+haters.map(n=>'<b>'+esc(n)+'</b>'+(m[n].r?': '+esc(m[n].r):'')).join(' · ')+'</span>';
- card.querySelector('.who').innerHTML=h;card.dataset.v=haters.length*1-likers.length*2})}
-async function send(k,v,r){const o={n:me,k,v,t:Date.now()};if(r)o.r=r;local.push(o);ls.set('elv_local',local);render();
+ card.querySelector('.who').innerHTML=h;card.dataset.v=haters.length*1-likers.length*2});renderPrefs(s)}
+function renderPrefs(s){const m=(s||state())._pref||{},ns=Object.keys(m).filter(n=>m[n].v===2);const pl=$('#pl');if(!pl)return;
+ pl.innerHTML=ns.length?ns.map(n=>'<div class=pi><b>'+esc(n)+'</b>'+(m[n].p.length?'<span class=pt>'+m[n].p.map(esc).join(' · ')+'</span>':'')+(m[n].r?'<span class=pr>„'+esc(m[n].r)+'”</span>':'')+'</div>').join(''):'<p class=pe>Még senki nem írt. Légy te az első!</p>';
+ if(me&&m[me]&&!pdirty){$$('#pc button').forEach(b=>b.classList.toggle('on',m[me].p.includes(b.textContent)));$('#pt').value=m[me].r||''}}
+
+async function send(k,v,r,p){const o={n:me,k,v,t:Date.now()};if(r)o.r=r;if(p)o.p=p;local.push(o);ls.set('elv_local',local);render();
  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:JSON.stringify(o)})})}catch(e){}}
 const wd=$('#wd'),wdi=$('#wdi');let pending=null;
 function ask(then){pending=then;wdi.value=me;$('#wdn').innerHTML=names().map(n=>'<button>'+n.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</button>').join('');
@@ -81,5 +85,8 @@ $$('#grid .nope').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.closest
 function meLine(){let el=$('#meline');if(!el){el=document.createElement('p');el.id='meline';el.className='me';$('#status').appendChild(el)}
  el.innerHTML=me?'Szavazol mint <b>'+me.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</b> · <a id=chg>nem te vagy?</a>':'Jelöld szívvel, ami tetszik, 👎-vel, ami nem – a többiek is látják.';
  const c=$('#chg');if(c)c.onclick=()=>ask(render)}
+let pdirty=false;$$('#pc button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');pdirty=true});$('#pt').oninput=()=>{pdirty=true};
+$('#ps').onclick=()=>{const go=()=>{const p=$$('#pc button.on').map(b=>b.textContent),r=$('#pt').value.trim().slice(0,300);if(!p.length&&!r){$('#pok').textContent='Jelölj be valamit vagy írj pár szót.';return}send('_pref',2,r,p);pdirty=false;$('#pok').textContent='Elmentve ✓ – köszi!'};me?go():ask(go)};
 meLine();render();load();setInterval(load,60000);addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
+document.querySelectorAll('.t3').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.k);if(c){const i=c.querySelector('.info');i&&i.click()}});

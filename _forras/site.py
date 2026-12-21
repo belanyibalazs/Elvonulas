@@ -71,6 +71,18 @@ def sheet(x):
 
 HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class=hp d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.8C19.5 15.9 12 20.5 12 20.5Z"/></svg>'
 THUMB = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class=tp d="M10 15H5.5A2.5 2.5 0 0 1 3 12.2l1.2-6A2.5 2.5 0 0 1 6.7 4H14v10l-3.2 5.3a1.5 1.5 0 0 1-2.7-1.2L10 15Zm4-11h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3"/></svg>'
+def top3_html():
+    out = []
+    for i, (k, why, risk) in enumerate(TOP3, 1):
+        x = next(h for h in H if h['k'] == k)
+        img = (FOTOK.get(k) or [f'img/{k}0.jpg'])[0]
+        out.append(f'''<button class=t3 data-k="{k}"><span class=t3n>{i}</span>
+<span class=t3i><img src="{E(img)}" alt="" onerror="this.onerror=null;this.src='img/{k}0.jpg'"></span>
+<span class=t3b><span class=t3h><b>{E(x["n"])}</b><em>{ft(pf(x))} Ft/fő</em></span>
+<span class=t3m>🚗 {E(x["auto"])} · {E(", ".join(x["wl"]))}</span>
+<span class=t3w><i>Miért:</i> {E(why)}</span><span class=t3r><i>Figyelj:</i> {E(risk)}</span></span></button>''')
+    return '<section class=top3><h2>A top 3</h2><p class=t3s>Az én sorrendem: első szempont a nagy, 5 főnek is kényelmes jakuzzi, utána a hely, az ár és a távolság.</p>' + ''.join(out) + '</section>'
+
 def card(x, n):
     b = BADGE.get(x['g'])
     badge = f'<span class="badge {x["g"]}">{b}</span>' if b else ''
@@ -123,6 +135,12 @@ html_doc = f'''<!DOCTYPE html><html lang=hu><head><meta charset=utf-8>
 <label class="fact rng"><span class=rh><span class=fi>🚗</span><b id=tv></b></span><small>autóval, legfeljebb</small><input type=range id=tr min=30 max=180 step=10 value=180></label>
 </section>
 <div class=fcount><span id=fc></span><button id=frs hidden>Szűrők törlése</button></div>
+<section class=prefs id=prefs><h2>Kinek mi a fontos?</h2><p class=t3s>Jelöld be, mi számít neked, és írd le pár szóban. A következő keresésnél ezt is figyelembe veszem.</p>
+<div class=pc id=pc><button>Nagy jakuzzi</button><button>Dézsa is jó</button><button>Erdő közepe</button><button>Szauna</button><button>Közel legyen</button><button>Olcsó legyen</button><button>Nagy közös tér</button><button>Saját ágy</button><button>Grill / bogrács</button><button>Medence</button><button>Hangoskodhassunk</button><button>Szép kilátás</button></div>
+<textarea id=pt maxlength=300 rows=2 placeholder="Pl. nekem a jakuzzi a lényeg, és ne legyen 2 óránál messzebb"></textarea>
+<div class=pbar><button id=ps class=pri>Mentés</button><span id=pok></span></div>
+<div id=pl class=pl></div></section>
+{top3_html()}
 <div class=status id=status><span>Frissítve: {E(DATUM)}</span></div>
 <div class=chips>{chip_html}</div>
 <p class=empty id=empty hidden>Egy ház sem felel meg ezeknek a szűrőknek – lazíts valamelyiken.</p><div class=grid id=grid>{"".join(card(x, i) for i, x in enumerate(order))}</div>

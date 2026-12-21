@@ -13,17 +13,17 @@ E = html.escape
 # csoport: top / jo / komp / extra ; pa = ápr.30–máj.3. ár, pb = máj.1–4. ár (None = nincs friss ár)
 # extra = kötelező felár Ft-ban (dézsa stb.), wl = wellness címkék
 H = [
- dict(k='aframe', g='top', n='A-Frame erdei faház', pl='Ostrá Lúka, Zólyom mellett · Szlovákia', pa=248151, pb=244108, extra=0, et='',
-      site='Airbnb', url=ab('898570640946479240'), auto='2 óra 17 perc', km='160 km', tag='Saját ajánlásom · legjobb erdei hangulat',
+ dict(k='aframe', g='jo', n='A-Frame erdei faház', pl='Ostrá Lúka, Zólyom mellett · Szlovákia', pa=248151, pb=244108, extra=0, et='',
+      site='Airbnb', url=ab('898570640946479240'), auto='2 óra 17 perc', km='160 km', tag='A legjobb erdei hangulat (dézsa)',
       agy='2 franciaágy + 3 szimpla', wl=['Dézsa', 'Szauna'], kor='Erdő közepén, bekerítve, nincs szomszéd', ert='4,98 / 5 · 48 vélemény',
       lem='Ingyenes ápr. 17-ig', jo='Tényleg egyedül vagytok az erdőben. Fatüzelésű dézsa és finn szauna az árban, grill, tűzrakó, tó 2 percre.',
       rossz='Kinti száraz vécé és napelemes kinti zuhany. Az erdei út esőben sáros lehet.', kerd='Hova lehet leparkolni, ha esik?'),
- dict(k='kosk', g='top', n='Chata Koskónia', pl='Kokava nad Rimavicou · Szlovákia', pa=221733, pb=221733, extra=0, et='',
+ dict(k='kosk', g='jo', n='Chata Koskónia', pl='Kokava nad Rimavicou · Szlovákia', pa=221733, pb=221733, extra=0, et='',
       site='Airbnb', url=ab('1539226731308541834'), auto='2 óra 51 perc', km='183 km', tag='Legolcsóbb a jó helyek közül',
       agy='3 franciaágy + 3 szimpla, 4 hálószoba', wl=['Dézsa', 'Masszázskád', 'Szauna'], kor='Hegyoldalban, a szomszéd házak üresek a leírás szerint',
       ert='Még nincs értékelése', lem='Ingyenes ápr. 26-ig', jo='4 külön hálószoba, rendes fürdőszoba, kandalló, fedett terasz kilátással.',
       rossz='A házigazda nem adja ki „ivós” fiatal társaságnak, és még nincs értékelése.', kerd='Írjatok előre: 5 barát, pihenés, nem buli. Rendben van így?'),
- dict(k='evi', g='top', n='Évi Vendégház', pl='Pilismarót, Dunakanyar', pa=272650, pb=260800, extra=0, et='',
+ dict(k='evi', g='jo', n='Évi Vendégház', pl='Pilismarót, Dunakanyar', pa=272650, pb=260800, extra=0, et='',
       site='Booking', url=bk('hu/evi-vendeghaz-dunakanyar'), auto='54 perc', km='48,5 km', tag='A legközelebbi jó hely',
       agy='4 szimpla + 1 franciaágy, 2 hálószoba', wl=['Jakuzzi'], kor='Elkerített kert; a szállásadó szerint nincs közvetlen szomszéd. A Duna 400 m.',
       ert='9,6 / 10 · 44 vélemény', lem='Ingyenes ápr. 17-ig (máj. 1-i érkezés)', jo='Korlátlan saját jakuzzi az árban, tűzrakó, kinti konyha. Alig egy óra autóval.',
@@ -38,7 +38,7 @@ H = [
       agy='7 szimpla + 1 franciaágy', wl=['Dézsa', 'Szauna'], kor='Csendes zsákutca, patakok mellett, de faluban', ert='9,5 / 10 · 13 vélemény',
       lem='Ingyenes ápr. 22-ig, előleg kell', jo='Baráti társaságok dicsérik, bőven van ágy, bográcsozó terasz.',
       rossz='Falu, tehát vannak szomszédok. A máj. 1–4. dátumot nem néztük.', kerd='Van-e dézsafűtési felár?'),
- dict(k='chal', g='jo', n='Chalúpka na konci', pl='Horná Huta, Selmecbánya mellett · Szlovákia', pa=230230, pb=232040, extra=0, et='',
+ dict(k='chal', g='top', n='Chalúpka na konci', pl='Horná Huta, Selmecbánya mellett · Szlovákia', pa=230230, pb=232040, extra=0, et='',
       site='Booking', url=bk('sk/chalupka-na-konci', DA), auto='2 óra 2 perc', km='', tag='A legjobban értékelt',
       agy='3 franciaágy + 2 emeletes ágy, 3 hálószoba', wl=['Jakuzzi'], kor='Önálló ház, 3 km-re a várostól', ert='10 / 10 · 31 vélemény',
       lem='Ingyenes ápr. 24-ig', jo='Hangulatos parasztház, kandalló, kerti tűzrakó, saját jakuzzi.',
@@ -73,15 +73,15 @@ H = [
       agy='5 rendes ágy + 1 pótágy, 2 szoba', wl=['Dézsa'], kor='Erdős üdülőövezet, pár lépés a tó', ert='5,0 / 5 · 4 vélemény',
       lem='Nincs ingyenes lemondás', jo='Nagyon hangulatos: fa, tó, bogrács, kandalló.',
       rossz='A dézsa napidíjas, ezzel a keret széle. Kevés vélemény.', kerd='Milyen közel vannak a szomszéd nyaralók?'),
- dict(k='vad', g='komp', n='Vadregény Vendégház', pl='Vámosmikola, Börzsöny', pa=233544, pb=233544, extra=0, et='',
+ dict(k='vad', g='top', n='Vadregény Vendégház', pl='Vámosmikola, Börzsöny', pa=233544, pb=233544, extra=0, et='',
       site='Airbnb', url=ab('42630459'), auto='1 óra 2 perc', km='', tag='Közel, rengeteg ággyal',
-      agy='8 szimpla + 1 franciaágy', wl=['Dézsa', 'Pezsgőfürdő', 'Infraszauna'], kor='Falu közepén, nagy zárt udvar', ert='4,67 / 5 · 3 vélemény',
+      agy='8 szimpla + 1 franciaágy', wl=['6 fős jakuzzi', 'Dézsa', 'Medence', 'Infraszauna'], kor='Falu közepén, nagy zárt udvar', ert='4,67 / 5 · 3 vélemény',
       lem='Ingyenes ápr. 1-ig', jo='Kifejezetten baráti társaságnak ajánlják.',
       rossz='Régies berendezés, kevés vélemény, nem erdő.', kerd='Van-e dézsafűtési felár?'),
- dict(k='litka', g='komp', n='Harmónia Vendégház', pl='Litka, Cserehát', pa=287439, pb=None, extra=0, et='',
+ dict(k='litka', g='top', n='Harmónia Vendégház', pl='Litka, Cserehát', pa=287439, pb=None, extra=0, et='',
       site='Airbnb', url=ab('1086108347018830005', DA), auto='2 óra 25 perc', km='243 km', tag='A legjobb jakuzzi',
       agy='5 szimpla + 3 franciaágy, 4 szoba, 4 fürdő', wl=['6 fős jakuzzi', 'Szauna'], kor='Kis falu, majdnem 1 hektáros telek', ert='5,0 / 5 · 3 vélemény',
-      lem='Ingyenes márc. 31-ig', jo='Modern, tágas, nagy kert, fedett 6 fős jakuzzi.',
+      lem='Ingyenes márc. 31-ig', jo='Modern, tágas, nagy kert, fedett 6 fős jakuzzi – a vendégek szerint 6-an is kényelmesen elfértek benne – és privát szauna.',
       rossz='Messze van, drága, inkább falusi, mint erdei.', kerd='Van felár a jakuzzira?'),
  dict(k='slow', g='komp', n='Slowlife Mátra', pl='Mátraszentistván', pa=290410, pb=None, extra=0, et='',
       site='Booking', url=bk('hu/slowlife-matra', DA), auto='1 óra 37 perc', km='123 km', tag='Mátrai, falu szélén',
@@ -136,3 +136,15 @@ MAPS = {
 
 # Erdős környék (szűrőhöz a weboldalon): erdő közepén vagy erdős üdülőövezetben, nem faluközpontban. Új háznál döntsd el a hirdetés alapján.
 ERDO = {'aframe', 'kosk', 'cald', 'johanka', 'ruzina', 'hrin'}
+
+# TOP 3 a weboldal tetején (Balázs, dec. 21.: „top 3 legfelülre, és írd le, miért”). Sorrend = ajánlás. Ha a top változik, a g='top' csoportot is igazítsd.
+TOP3 = [
+ ('litka', 'Itt a legjobb a jakuzzi: fedett, 6 fős, és a vendégek szerint 6-an is kényelmesen elfértek benne. Mellé privát szauna, majdnem 1 hektáros kert, 4 hálószoba és 4 fürdő – nagyon kényelmesen elfértek.',
+           'Solymártól 2 óra 25 perc, közel a 60 000 Ft-os kerethez (57 488 Ft/fő), csak ápr. 30. – máj. 3. szabad, falusi, nem erdei, és csak 3 értékelése van.'),
+ ('vad',   'Szintén 6 fős jakuzzi, mellé dézsa, medence és infraszauna – ennyi wellness sehol máshol nincs. Ez van a legközelebb (1 óra 2 perc), olcsó (46 709 Ft/fő), és kifejezetten baráti társaságoknak ajánlják.',
+           'Falu közepén van (nagy zárt udvar, de nem erdő), régies a berendezés, és csak 3 értékelése van.'),
+ ('chal',  'A legjobban értékelt hely (10/10, 31 vélemény), a vendégek külön kiemelik, hogy a jakuzzi érkezéskor már fel van fűtve. Hangulatos parasztház kandallóval, tűzrakóval, 2 órára, 46 408 Ft/fő.',
+           'A jakuzzi méretét nem írják – előre meg kell kérdezni, hogy 5-en elfértek-e benne. Ketten emeletes ágyon alszotok.'),
+]
+_o = [t[0] for t in TOP3]
+H.sort(key=lambda x: _o.index(x['k']) if x['k'] in _o else len(_o))
